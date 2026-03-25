@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>𝑯𝒐𝒓𝒊𝒛𝒐𝒏 𝑹𝑷 𝒓𝒆𝒑𝒐𝒓𝒕</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+  <div class="page-container">
+    <header class="site-header">
+      <div>
+        <img src="/assets/imgs/grandi.webp" alt="Horizon RP logo" />
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="report.html">Report</a>
+        <a href="purchase.html">Purchase</a>
+        <a href="unblacklist.html">Unblacklist</a>
+      </nav>
+    </header>
+
+    <main class="section">
+      <h1>Report Player or Admin</h1>
+      <p>Choose the context, fill in the details and submit to Discord report channel.</p>
+
+      <div class="form-panel">
+        <form id="reportForm" onsubmit="submitReport(event)">
+          <label>Reported User (Discord / In-game)</label>
+          <input name="target" required placeholder="Player#1234 or AdminName" />
+
+          <label>Type</label>
+          <select name="type" required>
+            <option>Player</option>
+            <option>Admin</option>
+            <option>Discord User</option>
+          </select>
+
+          <label>Incident Description</label>
+          <textarea name="description" rows="4" required placeholder="Explain what happened."></textarea>
+
+          <label>Server Type</label>
+          <select name="server" required>
+            <option>FiveM</option>
+            <option>Discord</option>
+          </select>
+
+          <button class="btn-primary">Submit Report</button>
+        </form>
+
+        <div class="log-panel" id="reportLog"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function addReportLog(text){
+      const log = document.getElementById('reportLog');
+      const p = document.createElement('p');
+      p.textContent = `${new Date().toLocaleTimeString()}: ${text}`;
+      log.prepend(p);
+    }
+
+    function submitReport(event){
+      event.preventDefault();
+      const form = event.target;
+      const data = Object.fromEntries(new FormData(form));
+      addReportLog(`Report submitted: ${JSON.stringify(data)}`);
+      alert('Report has been queued for Discord (simulate webhook by backend).');
+      form.reset();
+      // Optional: call fetch('/api/discord/event', { method: 'POST', body: JSON.stringify({type:'Report', data}) })
+    }
+  </script>
+</body>
+</html>
